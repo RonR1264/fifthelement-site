@@ -1,6 +1,16 @@
 Options -Indexes
 ErrorDocument 404 /404.html
 
+# Static Push: doorverwijzingen
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	# www.fifthelement.nl → fifthelement.nl
+	RewriteCond %{HTTP_HOST} ^www\.fifthelement\.nl$ [NC]
+	RewriteRule ^(.*)$ https://fifthelement.nl/$1 [R=301,L]
+	RewriteRule ^sitemap\.xml$ /sitemap_index.xml [R=301,L]
+	RewriteRule ^favicon\.ico$ /wp-content/uploads/2020/03/5e-logo-bkgMiddel-6.png [R=302,L]
+</IfModule>
+
 # Static Push: cache-instellingen
 <IfModule mod_headers.c>
 	<FilesMatch "\.(html?|xml|xsl|txt)$">
